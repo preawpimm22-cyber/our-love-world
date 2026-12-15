@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Pixel Love Aquarium 💗</title>
+<meta name="claude:search" content="เกมเว็บสไตล์พิกเซลสำหรับเซอร์ไพรส์คนรัก ใส่รหัสผ่าน ตอบคำถามน่ารัก เล่นเกมเก็บหัวใจ แล้วเปิดจดหมายรัก ฉากตู้ปลาพิกเซลยามพระอาทิตย์ตก โทนชมพู ม่วง ส้ม มีเพลง 8-bit และแมวซ่อนอยู่">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2040;--card:rgba(255,246,238,.93);--pk:#ff6fa3;--soft:#ffd3e3;--ok:#ffe08a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ffe9f2;--card:rgba(52,26,64,.93);--soft:#6b3a70}}
+:root[data-theme="dark"]{--ink:#ffe9f2;--card:rgba(52,26,64,.93);--soft:#6b3a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100%;background:#6360ac;color:var(--ink);font-family:"Mali","Sarabun",system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+#bg{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+#prog{position:fixed;left:12px;right:122px;top:calc(14px + env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:8px;font:9px "Press Start 2P",monospace;color:#fff;text-shadow:1px 1px 0 var(--ink)}
+#pb{flex:1;height:12px;border:3px solid var(--ink);background:var(--soft)}
+#pf{height:100%;width:0;background:var(--pk);transition:width .6s}
+#bk{position:fixed;right:64px;top:calc(8px + env(safe-area-inset-top,0px));z-index:6;padding:8px 12px;font-size:18px;display:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.cd{aspect-ratio:1;padding:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem}.cd img{image-rendering:pixelated;max-width:72%}.cd.up{background:#fff}.cd.ok{background:var(--ok)}
+#mus{position:fixed;right:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:6;padding:8px 10px;font-size:18px}
+.pg{position:fixed;inset:0;z-index:2;display:none;align-items:center;justify-content:center;padding:56px 14px 18px}
+.pg.on{display:flex;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.card{width:100%;max-width:380px;max-height:100%;overflow-y:auto;background:var(--card);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:20px 16px;text-align:center}
+h1{font:11px/1.8 "Press Start 2P","Mali",monospace;margin:0 0 8px}
+h2{font-size:1.3rem;margin:6px 0 10px}
+p{margin:.5em 0;line-height:1.7;font-size:1rem}
+button{font:700 1rem "Mali",sans-serif;color:var(--ink);background:var(--soft);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);padding:12px 14px;cursor:pointer;min-height:48px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.go{background:var(--pk);color:#fff;display:block;width:100%;margin-top:12px}
+.opt{display:block;width:100%;margin:10px 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.slots{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.slots i{width:34px;height:34px;border:3px solid var(--ink);background:var(--soft);display:flex;align-items:center;justify-content:center}
+.slots img,.mas{image-rendering:pixelated}
+.mas{display:block;margin:6px auto;animation:bob 1.2s steps(4) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.say{background:var(--soft);border:3px dashed var(--ink);padding:10px;margin-top:10px;animation:in .5s both}
+.hid{display:none!important}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#err{min-height:1.6em;font-weight:700;color:var(--pk)}
+#hud{display:flex;justify-content:space-between;font:10px "Press Start 2P",monospace;width:100%;max-width:380px;position:absolute;top:calc(42px + env(safe-area-inset-top,0px));padding:0 14px;color:#fff;text-shadow:1px 1px 0 var(--ink)}
+#arena{position:relative;width:100%;max-width:380px;height:68vh;border:4px solid var(--ink);background:rgba(255,255,255,.18);overflow:hidden;margin-top:26px;touch-action:none}
+#arena .it{position:absolute;top:0;left:0;image-rendering:pixelated;will-change:transform}#me{position:absolute;left:0;image-rendering:pixelated;transform-origin:50% 50%}.rl{text-align:left;padding:0;list-style:none;margin:0 0 6px}.rl li{margin:8px 0;line-height:1.5;font-size:.95rem}.rl img{vertical-align:middle;image-rendering:pixelated}
+.ov{position:absolute;inset:0;background:var(--card);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+.ov.on{display:flex}
+.fl{position:fixed;z-index:9;pointer-events:none;image-rendering:pixelated;animation:fl linear forwards}
+@keyframes fl{from{opacity:1}to{transform:translateY(-110vh) rotate(25deg);opacity:.9}}
+.bs{position:fixed;z-index:9;width:8px;height:8px;pointer-events:none;animation:bs .6s ease-out forwards}
+@keyframes bs{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;background:var(--card);border:3px solid var(--ink);padding:8px 12px;max-width:90vw;text-align:center;display:none}
+.en{font:9px/1.8 "Press Start 2P",monospace}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="prog"><div id="pb"><div id="pf"></div></div><span id="pl">1/5</span></div>
+<button id="bk" aria-label="ย้อนกลับ">◀</button>
+<button id="mus" aria-label="เปิดหรือปิดเพลง">🔇</button>
+
+<section class="pg on" id="p0"><div class="card" id="lk">
+  <h1>Welcome to our little love world!</h1>
+  <h2>ใส่รหัสก่อนน้าอ้วมม 💗</h2>
+  <div class="slots" id="sl"></div>
+  <div id="err"></div>
+  <div class="pad" id="pad"></div>
+</div></section>
+
+<section class="pg" id="p1"><div class="card">
+  <h1>How’s Your Day?</h1><h2>วันนี้เป็นยังไงบ้างง 💗</h2>
+  <div id="a1">
+    <button class="opt" data-r="0">เหนื่อยม้ากกก พลังหมดแย้ว</button>
+    <button class="opt" data-r="1">จิ๊บจ้อยเพราะเค้าเจ๋งแจ๋ว</button>
+  </div>
+  <div id="r1" class="hid"><img class="mas" data-s="cat" data-k="8"><div class="say" id="t1"></div><button class="go" data-n="2">ไปต่อกันเยย</button></div>
+</div></section>
+
+<section class="pg" id="p2"><div class="card">
+  <h1>Am I Handsome?</h1><h2>เค้าหล่อมั้ยย 😎</h2>
+  <div id="a2"><button class="opt">หล่อ</button><button class="opt">หล่อมากมาก</button></div>
+  <div id="r2" class="hid"><img class="mas" data-s="cat" data-k="8"><div class="say" id="t2"></div><button class="go hid" id="b2" data-n="3">ไปเล่นเกมกันนน</button></div>
+</div></section>
+
+<section class="pg" id="p3">
+  <div id="hud"><span>💗 <b id="sc">0</b>/10</span><span id="lv"></span><span>⏱ <b id="tm">30</b></span></div>
+  <div id="arena"><img id="me" alt="">
+    <div id="rules" class="ov"><h2>🐟 กติกาก่อนเล่น</h2>
+      <ul class="rl">
+       <li><img id="ri3" width="40"> ลากนิ้วซ้าย-ขวา พาปลาน้อยไปรับหัวใจ <img id="ri1" width="21"> ที่ตกลงมา</li>
+       <li>⏱ เก็บให้ครบ <b>10 ดวง</b> ภายใน <b>30 วินาที</b> ถึงจะชนะ</li>
+       <li><img id="ri2" width="24"> ระวังเม่นทะเลหนามแหลม! ชนแล้วเสีย 1 ชีวิต (มี 3 ชีวิต)</li>
+       <li>🎁 ชนะแล้วมีของขวัญรออยู่นะ</li></ul>
+      <button class="go" id="rb">เข้าใจแล้ว เริ่มเลย! ▶</button></div>
+    <div id="gover" class="ov"><img id="gi" class="mas"><h2 id="gt"></h2><button class="go" id="gb"></button></div></div>
+</section>
+
+<section class="pg" id="p4"><div class="card" id="lt">
+  <h1>A Little Hug For You 💌</h1>
+  <p><b>ถึงที่รักของเค้า 💗</b></p>
+  <p>ถ้าวันนี้เหนื่อยมาก ๆ ก็พักก่อนนะ ไม่จำเป็นต้องเก่งหรือเข้มแข็งตลอดเวลาก็ได้</p>
+  <p>ไม่ต้องกดดันตัวเองมากเกินไปนะ ค่อย ๆ ทำไปทีละนิด ไม่เป็นไรเลยถ้าบางวันจะทำได้ไม่ดีเท่าที่ตั้งใจ</p>
+  <p>เค้าอยากให้ที่รักรู้ว่า ที่รักเก่งมากแล้วนะ ขอบคุณที่เข้มแข็งและเติบโตมาเป็นอย่างดี เค้าภูมิใจในตัวที่รักเสมอ</p>
+  <p>ขอให้พรุ่งนี้เป็นวันที่ใจดีกับที่รักมากกว่าวันนี้ ขอให้มีเรื่องเล็ก ๆ ที่ทำให้ยิ้มได้ และขอให้ความเหนื่อยทุกอย่างค่อย ๆ เบาลงนะ</p>
+  <p>ไม่ว่าจะวันไหน เค้าก็อยู่ข้างที่รักเสมอนะ</p>
+  <p><b>รักที่สุดเลย จุ้บจุ้บ 💗</b></p>
+  <p class="en">You are doing better than you think.</p>
+  <button class="go" id="hug">รับกอดจากเค้า 🫂</button>
+  <div id="hr" class="hid"><img class="mas" data-s="cat" data-k="8"><div class="say">วันนี้เก่งมากแล้วนะคนดี พักผ่อนเยอะ ๆ นะคับ เค้าส่งกอดอุ่น ๆ ไปให้แล้วว 💗</div></div>
+<button class="go" id="again">เปิดใหม่อีกครั้ง 🔁</button>
+</div></section>
+
+<section class="pg" id="p5"><div class="card">
+  <h1>Memory Match</h1><h2>จับคู่ความทรงจำ 💗</h2>
+  <div id="mr"><ul class="rl">
+    <li>🃏 มีการ์ดคว่ำอยู่ 12 ใบ แตะเพื่อเปิดทีละใบ</li>
+    <li>เปิดสองใบให้เป็นรูปเดียวกันจะได้ 1 คู่ ถ้าไม่เหมือนการ์ดจะคว่ำกลับ</li>
+    <li>เจอครบ <b>6 คู่</b> ก็ชนะ! ไม่จำกัดเวลา ไม่มีแพ้ เล่นสบายๆ ได้เลย</li></ul>
+    <button class="go" id="mb">เข้าใจแล้ว เริ่มเลย! ▶</button></div>
+  <div id="mp" class="hid"><p>เปิดไปแล้ว <b id="mv">0</b> ครั้ง · เจอแล้ว <b id="mf">0</b>/6 คู่</p>
+    <div id="mg" class="grid"></div>
+    <div id="mw" class="hid"><div class="say" id="mwt"></div><button class="go" data-n="4">เปิดของขวัญ 🎁</button></div></div>
+</div></section>
+
+<div id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},R=Math.random,PW="1801";
+/* ---------- sprites ---------- */
+var PAL={X:"#ff6fa3",W:"#fff",D:"#4a2040",P:"#ff6fa3",L:"#ffb3d1",B:"#ff6fa3",R:"#ffe08a"};
+var S={
+urchin:["X..X..X",".X.X.X.","..XXX..","XXWXWXX","..XXX..",".X.X.X.","X..X..X"],fishS:[".XXX.X","XDXXXX",".XXX.X"],
+heart:[".XX.XX.","XWXXXXX","XXXXXXX",".XXXXX.","..XXX..","...X..."],
+fish:["..XXXX....X",".XXXXXX..XX","XDXXXXXXXXX",".XXXXXX..XX","..XXXX....X"],
+cat:["X.......X","XX.....XX","XXXXXXXXX","XDXXXXXDX","XXXXPXXXX","XXXXXXXXX",".XXXXXXX."],
+gift:["..RR.RR..",".R..R..R.","LLLLRLLLL","BBBBRBBBB","BBBBRBBBB","BBBBRBBBB","BBBBRBBBB","BBBBRBBBB"]};
+var CAT={X:"#ffc9a0"},FP=[{X:"#ffb37a"},{X:"#b79bff"},{X:"#ff8fb8"},{X:"#9fe3d4"}];
+function dr(x,n,px,py,k,p,fl){var s=S[n],w=s[0].length;for(var r=0;r<s.length;r++)for(var c=0;c<w;c++){var ch=s[r][c];if(ch!=="."){x.fillStyle=(p&&p[ch])||PAL[ch];x.fillRect(px+(fl?w-1-c:c)*k,py+r*k,k,k)}}}
+function url(n,k,p){var s=S[n],c=document.createElement("canvas");c.width=s[0].length*k;c.height=s.length*k;dr(c.getContext("2d"),n,0,0,k,p);return c.toDataURL()}
+var HU=url("heart",6);
+document.querySelectorAll("[data-s]").forEach(function(i){i.src=url(i.dataset.s,+i.dataset.k,CAT)});
+
+/* ---------- background scene ---------- */
+var cv=$("bg"),cx=cv.getContext("2d"),U=5,W,H,t=0,mode="sea",sta,SX,SY,fish,fs,nf,bub,fh,st,pl,jel,cl,catB={};
+var STOPS=["#ffd99a","#ffb68a","#ff9aa2","#ee90bc","#c895d8","#9a8cdc","#6f72c4","#4f5aa8","#3c4690"];
+function hx(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
+function mix(a,b,f){var p=hx(a),q=hx(b);return"rgb("+p.map(function(v,i){return Math.round(v+(q[i]-v)*f)}).join(",")+")"}
+function gc(p){var v=Math.min(.999,p)*(STOPS.length-1),i=Math.floor(v);return mix(STOPS[i],STOPS[i+1],v-i)}
+function disc(x,y,r,c){cx.fillStyle=c;for(var d=-r;d<=r;d++){var w=Math.floor(Math.sqrt(r*r-d*d));cx.fillRect(x-w,y+d,2*w+1,1)}}
+function coral(x,b,c,hi){cx.fillStyle=c;cx.fillRect(x,b-10,2,10);cx.fillRect(x-3,b-14,2,7);cx.fillRect(x+3,b-13,2,6);cx.fillRect(x-4,b-16,3,2);cx.fillRect(x+3,b-15,3,2);cx.fillRect(x-1,b-12,4,2);cx.fillStyle=hi;cx.fillRect(x+1,b-10,1,10);cx.fillRect(x-4,b-16,1,2)}
+function build(){
+ var o=cx;sta=document.createElement("canvas");sta.width=W;sta.height=H;cx=sta.getContext("2d");
+ var N=34,B=[0,.5,.75,.25],x,y,i;
+ for(y=0;y<H;y++){var q=y/H*N,k=Math.floor(q),f=q-k;cx.fillStyle=gc(k/N);cx.fillRect(0,y,W,1);cx.fillStyle=gc((k+1)/N);for(x=0;x<W;x++)if(f>B[(x&1)+2*(y&1)])cx.fillRect(x,y,1,1)}
+ SX=Math.floor(W*.72);SY=Math.floor(H*.13);
+ [[30,.07],[22,.1],[16,.16],[11,.28]].forEach(function(s){disc(SX,SY,s[0],"rgba(255,240,200,"+s[1]+")")});disc(SX,SY,7,"#fff1c9");
+ if(mode==="sea"){
+  cx.fillStyle="#9387d0";for(x=0;x<W;x++){var h=Math.floor(H*.7+Math.sin(x*.06)*3+Math.sin(x*.17)*1.5);cx.fillRect(x,h,1,H-h)}
+  [.05,.3,.52,.78,.95].forEach(function(p,j){var c=Math.floor(W*p),ht=11+j%3*4,b=Math.floor(H*.72);cx.fillStyle="#a08ad6";cx.fillRect(c,b-ht,4,ht+8);cx.fillRect(c-2,b-ht+3,2,5);cx.fillRect(c+4,b-ht+5,2,4)});
+  cx.fillStyle="#8271c2";for(x=0;x<W;x++){var h2=Math.floor(H*.83+Math.sin(x*.09+1)*2);cx.fillRect(x,h2,1,H-h2)}
+  [[.12,"#ff7aa8","#ffb3d1"],[.45,"#ffa56b","#ffd0a8"],[.86,"#c58bff","#e2c4ff"]].forEach(function(c){coral(Math.floor(W*c[0]),H-7,c[1],c[2])});
+  cx.fillStyle="#f2c999";cx.fillRect(0,H-8,W,8);cx.fillStyle="#ffe0b8";cx.fillRect(0,H-8,W,1);
+  for(i=0;i<70;i++){cx.fillStyle=i%2?"#ffe3bd":"#dfb383";cx.fillRect(Math.floor(R()*W),H-7+Math.floor(R()*7),1,1)}
+  cx.fillStyle="#fff2dc";[.2,.7].forEach(function(p){var a=Math.floor(W*p);cx.fillRect(a,H-5,3,1);cx.fillRect(a+1,H-6,1,3)});
+  var rx=Math.floor(W*.62);cx.fillStyle="#a68bc9";cx.fillRect(rx,H-11,13,4);cx.fillStyle="#8f74b4";cx.fillRect(rx+1,H-12,11,1);cx.fillStyle="#c4aee0";cx.fillRect(rx+2,H-11,4,1);
+  catB={x:rx+2,y:H-19,w:9,h:7};
+ }else{
+  [["#b79ee6",.74,.05,3],["#9d87d6",.82,.09,2]].forEach(function(l){cx.fillStyle=l[0];for(x=0;x<W;x++){var h=Math.floor(H*l[1]+Math.sin(x*l[2]+l[3])*4);cx.fillRect(x,h,1,H-h)}});
+  cx.fillStyle="#8870c8";cx.fillRect(0,H-8,W,8);cx.fillStyle="#a58de0";cx.fillRect(0,H-8,W,1);
+  for(i=0;i<10;i++){var fx=Math.floor(W*(.05+i*.1));cx.fillStyle="#7bd6a4";cx.fillRect(fx,H-14,1,6);cx.fillStyle=["#ff6fa3","#ffe08a","#fff","#ffb37a"][i%4];cx.fillRect(fx-1,H-16,3,3);cx.fillRect(fx,H-17,1,5);cx.fillStyle="#ffe08a";cx.fillRect(fx,H-15,1,1)}
+  dr(cx,"gift",Math.floor(W*.8),H-16,1);
+ }
+ cx=o}
+function size(){W=Math.ceil(innerWidth/U);H=Math.ceil(innerHeight/U);cv.width=W;cv.height=H;
+ var i;fish=[];fs=[];nf=[];bub=[];fh=[];st=[];pl=[];jel=[];cl=[];
+ for(i=0;i<5;i++)fish.push({x:R()*W,y:H*.3+R()*H*.4,v:(.08+R()*.14)*(R()<.5?-1:1),p:i%4});
+ for(i=0;i<7;i++)fs.push({x:R()*W,y:H*.3+R()*H*.35,v:(.05+R()*.07)*(R()<.5?-1:1),p:i%4});
+ for(i=0;i<2;i++)nf.push({x:R()*W,y:H*.5+R()*H*.2,v:(.12+R()*.06)*(i?1:-1),p:i?2:1});
+ for(i=0;i<18;i++)bub.push({x:R()*W,y:R()*H,v:.1+R()*.25,s:R()<.4?2:1});
+ for(i=0;i<9;i++)fh.push({x:R()*W,y:R()*H,v:.08+R()*.15});
+ for(i=0;i<34;i++)st.push({x:R()*W,y:R()*H*.6,ph:R()*6});
+ for(i=0;i<30;i++)pl.push({x:R()*W,y:R()*H,v:.02+R()*.04,ph:R()*6});
+ for(i=0;i<2;i++)jel.push({x:W*(.25+i*.45),y:H*(.3+i*.15),ph:i*3});
+ for(i=0;i<4;i++)cl.push({x:R()*W,y:H*(.08+R()*.25),s:1+R()*1.4,v:.04+R()*.06});
+ build()}
+function weed(f,len,col,amp,w){for(var j=0;j<len;j++){cx.fillStyle=col;cx.fillRect(Math.floor(W*f)+Math.round(Math.sin(t/22+j*.45+f*9)*amp*j/len),H-8-j,w,1)}}
+function scene(){t++;cx.drawImage(sta,0,0);var i,y,x;
+ if(mode==="sea"){
+  for(i=0;i<5;i++){cx.fillStyle="rgba(255,232,196,"+(.07+.05*Math.sin(t/70+i)).toFixed(3)+")";var bx=SX-34+i*13+Math.sin(t/90+i*2)*4;for(y=0;y<H*.86;y++)cx.fillRect(Math.floor(bx+y*.38),y,3+i%3*2,1)}
+  for(x=0;x<W;x++){cx.fillStyle="rgba(255,255,255,.5)";cx.fillRect(x,Math.floor(2+Math.sin(x*.35+t/18)*1.2),1,1);if(x%3===0){cx.fillStyle="rgba(255,255,255,.22)";cx.fillRect(x,5+Math.round(Math.sin(x*.5-t/25)),1,1)}}
+  cx.globalAlpha=.45;fs.forEach(function(f,k){f.x+=f.v;if(f.x<-8)f.x=W+2;if(f.x>W+8)f.x=-8;dr(cx,"fishS",Math.floor(f.x),Math.floor(f.y+Math.sin(t/40+k)*2),1,FP[f.p],f.v>0)});cx.globalAlpha=1;
+  jel.forEach(function(j){var jx=Math.floor(j.x+Math.sin(t/90+j.ph)*8),jy=Math.floor(j.y+Math.sin(t/50+j.ph)*6);cx.fillStyle="rgba(255,214,240,.85)";cx.fillRect(jx-1,jy,4,1);cx.fillRect(jx-2,jy+1,6,1);cx.fillRect(jx-3,jy+2,8,2);cx.fillStyle="#fff";cx.fillRect(jx,jy+1,1,1);cx.fillStyle="rgba(255,190,230,.65)";for(var a=0;a<4;a++)for(var b=0;b<6;b++)cx.fillRect(jx-2+a*2+Math.round(Math.sin(t/12+b*.7+a)),jy+4+b,1,1)});
+  weed(.25,11,"#5bc08c",1.8,2);weed(.6,13,"#7bd6a4",1.8,2);weed(.94,11,"#5bc08c",1.8,2);
+  dr(cx,"cat",catB.x,catB.y,1,CAT);if(t%170<6){cx.fillStyle="#ffc9a0";cx.fillRect(catB.x+1,catB.y+3,1,1);cx.fillRect(catB.x+7,catB.y+3,1,1)}
+  fish.forEach(function(f,k){f.x+=f.v;if(f.x<-14)f.x=W+4;if(f.x>W+14)f.x=-12;dr(cx,"fish",Math.floor(f.x),Math.floor(f.y+Math.sin(t/30+k)*2),1,FP[f.p],f.v>0)});
+  nf.forEach(function(f,k){f.x+=f.v;if(f.x<-26)f.x=W+4;if(f.x>W+26)f.x=-24;dr(cx,"fish",Math.floor(f.x),Math.floor(f.y+Math.sin(t/45+k*2)*3),2,FP[f.p],f.v>0)});
+  cx.fillStyle="rgba(255,255,255,.75)";bub.forEach(function(b){b.y-=b.v;if(b.y<0){b.y=H-8;b.x=R()*W}var a=Math.floor(b.x+Math.sin(t/30+b.y)),c=Math.floor(b.y);if(b.s===2){cx.fillRect(a,c,2,1);cx.fillRect(a,c+2,2,1);cx.fillRect(a-1,c+1,1,1);cx.fillRect(a+2,c+1,1,1)}else cx.fillRect(a,c,1,1)});
+  weed(.02,26,"#3b3484",3,3);weed(.09,18,"#4a418f",3,2);weed(.91,20,"#4a418f",3,2);weed(.98,28,"#3b3484",3,3);
+  pl.forEach(function(p){p.x+=p.v;p.y-=p.v*.6;if(p.x>W)p.x=0;if(p.y<0)p.y=H;cx.fillStyle="rgba(255,255,255,"+(.25+.25*Math.sin(t/20+p.ph)).toFixed(2)+")";cx.fillRect(Math.floor(p.x),Math.floor(p.y),1,1)});
+ }else{
+  cx.fillStyle="rgba(255,240,240,.55)";cl.forEach(function(c){c.x+=c.v;if(c.x>W+14)c.x=-16;var a=Math.floor(c.x),b=Math.floor(c.y);cx.fillRect(a,b,Math.floor(10*c.s),2);cx.fillRect(Math.floor(a+2*c.s),b-1,Math.floor(6*c.s),1);cx.fillRect(Math.floor(a+c.s),b+2,Math.floor(8*c.s),1)});
+  st.forEach(function(s){if(Math.sin(t/25+s.ph)>0){cx.fillStyle="#fff6c9";var a=Math.floor(s.x),b=Math.floor(s.y);cx.fillRect(a-1,b,3,1);cx.fillRect(a,b-1,1,3)}});
+ }
+ cx.globalAlpha=.85;fh.forEach(function(h){h.y-=h.v;if(h.y<-8){h.y=H;h.x=R()*W}dr(cx,"heart",Math.floor(h.x+Math.sin(t/40+h.y)*2),Math.floor(h.y),1)});cx.globalAlpha=1;
+ requestAnimationFrame(scene)}
+size();addEventListener("resize",size);scene();
+cv.addEventListener("pointerdown",function(e){if(mode!=="sea"||!catB.x)return;var x=e.clientX/U,y=e.clientY/U;if(x>catB.x-3&&x<catB.x+catB.w+3&&y>catB.y-3&&y<catB.y+catB.h+4)toast("meow~ 🐱 เจอแมวแอบอยู่แล้วว!");});
+
+/* ---------- helpers ---------- */
+var tt;function toast(m){var e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},2200)}
+function rain(n){for(var i=0;i<n;i++){var h=document.createElement("img");h.src=HU;h.className="fl";var s=20+R()*30;h.width=s;h.style.left=R()*95+"vw";h.style.bottom="-40px";h.style.animationDuration=2.5+R()*2.5+"s";h.style.animationDelay=R()*.8+"s";document.body.appendChild(h);(function(x){setTimeout(function(){x.remove()},6500)})(h)}}
+function burst(x,y,c){for(var i=0;i<10;i++){var b=document.createElement("i");b.className="bs";b.style.cssText="left:"+x+"px;top:"+y+"px;background:"+(c||["#ff6fa3","#ffe08a","#fff","#ffb3d1"][i%4])+";--dx:"+(R()*90-45)+"px;--dy:"+(R()*90-45)+"px";document.body.appendChild(b);setTimeout(function(){b.remove()},650)}}
+var cur=0;function go(n){document.querySelectorAll(".pg").forEach(function(p){p.classList.remove("on")});$("p"+n).classList.add("on");cur=n;var ix=ORDER.indexOf(n);$("pf").style.width=(ix+1)/6*100+"%";$("pl").textContent=(ix+1)+"/6";$("bk").style.display=ix?"block":"none";
+ if(n===0){buf="";slots();$("err").textContent=""}if(n===1||n===2)resetQ();if(n===4){$("hug").classList.remove("hid");$("hr").classList.add("hid")}if(n===5)memReset();var nm=n===4?"sky":"sea";if(nm!==mode){mode=nm;build()}if(n===3)showRules()}
+var ORDER=[0,1,2,3,5,4];$("pf").style.width="16.7%";$("pl").textContent="1/6";
+$("bk").onclick=function(){var ix=ORDER.indexOf(cur);if(ix>0)go(ORDER[ix-1])};
+function resetQ(){$("a1").classList.remove("hid");$("r1").classList.add("hid");$("a2").classList.remove("hid");$("r2").classList.add("hid");$("b2").classList.add("hid")}
+document.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){go(+b.dataset.n)}});
+
+/* ---------- page 0: password ---------- */
+var buf="";
+function slots(){$("sl").innerHTML="";for(var i=0;i<4;i++){var s=document.createElement("i");if(i<buf.length)s.innerHTML='<img src="'+HU+'" width="24">';$("sl").appendChild(s)}}
+slots();
+["1","2","3","4","5","6","7","8","9","⌫","0","✓"].forEach(function(k){var b=document.createElement("button");b.textContent=k;if(k==="✓")b.style.background="var(--pk)";b.onclick=function(){key(k)};$("pad").appendChild(b)});
+function key(k){startAudio();$("err").textContent="";
+ if(k==="⌫")buf=buf.slice(0,-1);
+ else if(k==="✓"){if(buf===PW){rain(45);burst(innerWidth/2,innerHeight/2);setTimeout(function(){go(1)},900)}else{$("err").textContent="แหนะะะ จำไม่ได้เหรออ ลองใหม่น้า";$("lk").classList.add("shake");setTimeout(function(){$("lk").classList.remove("shake")},420);buf=""}}
+ else if(buf.length<4)buf+=k;
+ slots()}
+function startAudio(){} 
+
+/* ---------- page 1 & 2 ---------- */
+var T1=["โอ๋ๆนะคับคนเก่งของเค้า มาให้เค้ากอดโอ๋เยย เค้าเป่าเพี้ยงเติมพลังให้แฟนหายเหนื่อย โอมเพี้ยงง จุ้บจุ้บจุ้บ 💗","แฟนเค้าเก่งที่สุดในโลก นี่แหละแฟนผม โคตรตึงโคตรอันตราย มาเอาจุ้บเป็นรางวัลเยยย 💋"];
+document.querySelectorAll("#a1 .opt").forEach(function(b){b.onclick=function(e){var r=+b.dataset.r;$("a1").classList.add("hid");$("r1").classList.remove("hid");$("t1").textContent=T1[r];rain(r?14:22);burst(e.clientX,e.clientY,r?"#ffe08a":null)}});
+document.querySelectorAll("#a2 .opt").forEach(function(b){b.onclick=function(e){$("a2").classList.add("hid");$("r2").classList.remove("hid");$("t2").textContent="แหนะ หลงเค้ามากเลยสินะอ้วมมม 💗";rain(12);burst(e.clientX,e.clientY);
+ setTimeout(function(){$("t2").textContent="หยอกหยอกน้าา 😜";$("b2").classList.remove("hid");rain(10)},1900)}});
+
+/* ---------- page 3: game (Hungry Fish) ---------- */
+var G={run:0,sc:0,lv:3,t0:0,last:0,acc:0,it:[],px:0,tx:0},MSG=["คิดถึงเค้าอยู่ใช่ม้าา 😚","จุ๊บๆ 💋","เก่งจังเลย!","รักนะ 💗"],PU=url("fish",5,FP[2]),UI=url("urchin",6);
+$("me").src=PU;$("ri1").src=HU;$("ri2").src=UI;$("ri3").src=PU;
+function lives(){var s="";for(var i=0;i<3;i++)s+=i<G.lv?"💗":"🖤";$("lv").textContent=s}
+function clearGame(){G.run=0;G.it.forEach(function(o){o.el.remove()});G.it=[]}
+function showRules(){clearGame();$("gover").classList.remove("on");$("rules").classList.add("on");$("me").style.display="none";G.lv=3;lives();$("sc").textContent=0;$("tm").textContent=30}
+function begin(){var a=$("arena"),me=$("me");$("rules").classList.remove("on");$("gover").classList.remove("on");clearGame();G.sc=0;G.lv=3;G.acc=.4;G.px=G.tx=a.clientWidth/2-28;me.style.display="block";me.style.top=(a.clientHeight-me.height-10)+"px";$("sc").textContent=0;$("tm").textContent=30;lives();G.t0=G.last=performance.now();G.run=1;requestAnimationFrame(loop)}
+$("rb").onclick=begin;
+function aim(e){var a=$("arena");G.tx=Math.max(0,Math.min(a.clientWidth-56,e.clientX-a.getBoundingClientRect().left-28))}
+$("arena").addEventListener("pointermove",aim);$("arena").addEventListener("pointerdown",aim);
+function spawn(aw){var bad=R()<.27,h=document.createElement("img");h.src=bad?UI:HU;h.width=bad?38:42;h.className="it";h.draggable=false;$("arena").appendChild(h);G.it.push({el:h,bad:bad,x:R()*(aw-44),y:-44,v:90+R()*60})}
+function loop(now){if(!G.run)return;var dt=Math.min(.05,(now-G.last)/1000);G.last=now;var left=30-(now-G.t0)/1000,a=$("arena"),ah=a.clientHeight,aw=a.clientWidth,me=$("me");G.acc+=dt;if(G.acc>.7){G.acc=0;spawn(aw)}
+ G.px+=(G.tx-G.px)*Math.min(1,dt*14);me.style.transform="translateX("+G.px+"px) scaleX("+(G.tx>G.px+3?-1:1)+")";
+ var py=ah-10-me.height,r=a.getBoundingClientRect(),keep=[];
+ for(var i=0;i<G.it.length;i++){var o=G.it[i];o.y+=o.v*dt;o.el.style.transform="translate3d("+o.x+"px,"+o.y+"px,0)";
+  var hit=o.x+6<G.px+50&&o.x+32>G.px+6&&o.y+8<py+me.height&&o.y+30>py;
+  if(hit){o.el.remove();
+   if(o.bad){G.lv--;lives();a.classList.add("shake");setTimeout(function(){a.classList.remove("shake")},400);toast("โอ๊ย! โดนเม่นทะเล 😵");if(G.lv<=0){end(0);return}}
+   else{G.sc++;$("sc").textContent=G.sc;burst(r.left+o.x+20,r.top+o.y+18);if(R()<.22)toast(MSG[Math.floor(R()*MSG.length)]);if(G.sc>=10){end(1);return}}
+  }else if(o.y>ah)o.el.remove();else keep.push(o)}
+ G.it=keep;$("tm").textContent=Math.max(0,Math.ceil(left));if(left<=0){end(0);return}requestAnimationFrame(loop)}
+function end(w){var lost=G.lv<=0;clearGame();$("me").style.display="none";$("gover").classList.add("on");
+ if(w){$("gi").src=url("heart",10);$("gt").textContent="เย้!!! ผ่านด่านแรกแล้ว 🎉";$("gb").textContent="ไปเกมถัดไป ▶";$("gb").onclick=function(){go(5)};rain(30);burst(innerWidth/2,innerHeight/2)}
+ else{$("gi").src=url("cat",8,CAT);$("gt").textContent=lost?"โดนเม่นทะเลไปหลายทีแย้ว 🥺 ลองอีกทีน้า":"หมดเวลาแย้ว 🥺 ลองอีกทีน้า";$("gb").textContent="เล่นใหม่ 🔄";$("gb").onclick=begin}}
+
+/* ---------- game 2: Memory Match ---------- */
+var MI=[["heart",4,null],["fish",3,FP[1]],["cat",4,CAT],["gift",4,null],["urchin",4,null],["fishS",5,FP[3]]],mo=[],mm=0,mf=0,ml=0;
+function memReset(){$("mr").classList.remove("hid");$("mp").classList.add("hid");$("mw").classList.add("hid")}
+function memBegin(){$("mr").classList.add("hid");$("mp").classList.remove("hid");$("mw").classList.add("hid");mo=[];mm=0;mf=0;ml=0;$("mv").textContent=0;$("mf").textContent=0;
+ var d=[];MI.forEach(function(m,i){d.push(i,i)});d.sort(function(){return R()-.5});var g=$("mg");g.innerHTML="";
+ d.forEach(function(v){var b=document.createElement("button");b.className="cd";b.textContent="❓";b.dataset.v=v;b.onclick=function(){memFlip(b)};g.appendChild(b)})}
+function memFlip(b){if(ml||b.classList.contains("up"))return;var m=MI[b.dataset.v];b.classList.add("up");b.innerHTML='<img src="'+url(m[0],m[1],m[2])+'">';mo.push(b);
+ if(mo.length<2)return;mm++;$("mv").textContent=mm;var a=mo[0],c=mo[1];mo=[];
+ if(a.dataset.v===c.dataset.v){a.classList.add("ok");c.classList.add("ok");mf++;$("mf").textContent=mf;var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+  if(mf===6)setTimeout(function(){$("mwt").textContent="เย้!!! ที่รักเก่งที่สุดเลยย 🎉 จับคู่ครบแล้วใน "+mm+" ครั้ง";$("mw").classList.remove("hid");rain(30);$("mw").scrollIntoView({behavior:"smooth",block:"center"})},500)}
+ else{ml=1;setTimeout(function(){[a,c].forEach(function(x){x.classList.remove("up");x.textContent="❓"});ml=0},700)}}
+$("mb").onclick=memBegin;
+
+/* ---------- page 4 ---------- */
+$("again").onclick=function(){rain(20);go(0)};
+$("hug").onclick=function(){$("hug").classList.add("hid");$("hr").classList.remove("hid");rain(50);$("lt").scrollTo({top:$("lt").scrollHeight,behavior:"smooth"})};
+
+/* ---------- 8-bit music (off by default) ---------- */
+var ac=null,on=false,tm=null,step=0,ML=[523,659,784,659,880,784,659,523,587,698,880,698,784,659,587,523],BS=[131,131,175,98];
+function note(f,d,v,ty){var o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function tick(){if(!on)return;note(ML[step%16],.22,.05,"square");if(step%4===0)note(BS[(step/4)%4|0],.5,.07,"triangle");step++;tm=setTimeout(tick,230)}
+$("mus").onclick=function(){if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ if(ac.state==="suspended")ac.resume();on=!on;$("mus").textContent=on?"🎵":"🔇";if(on)tick();else clearTimeout(tm)};
+</script>
+</body>
+</html>
